@@ -15,17 +15,17 @@ int main(void) {
     SetConfigFlags(FLAG_WINDOW_RESIZABLE);
     InitWindow(800, 600, "RPG++");
     SetExitKey(KEY_NULL); // Disable exit key (default is ESC)
-    SetTargetFPS(240);
+    SetTargetFPS(240);    // Target Frames Per Second (FPS) for the game loop
 
-    // INITIALIZE IMGUI
-    rlImGuiSetup(true);
+    //// INITIALIZE IMGUI
+    // rlImGuiSetup(true);
 
-    ImGuiIO &io = ImGui::GetIO();
-    ////io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;  // Enable
-    /// Keyboard /io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;   //
-    /// Enable Gamepad
-    io.ConfigFlags |= ImGuiConfigFlags_DockingEnable; // Enable Docking
-    io.FontGlobalScale = 2;
+    // ImGuiIO &io = ImGui::GetIO();
+    //////io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;  // Enable
+    ///// Keyboard /io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;   //
+    ///// Enable Gamepad
+    // io.ConfigFlags |= ImGuiConfigFlags_DockingEnable; // Enable Docking
+    // io.FontGlobalScale = 2;
 
     // INITIALIZE GAME
     if (!initGame()) {
@@ -33,41 +33,42 @@ int main(void) {
     }
 
     // ================================================================
-    // GAME LOOP
+    //                         MAIN GAME LOOP
     // ================================================================
     while (!WindowShouldClose()) {
-        rlImGuiBegin();
+        // rlImGuiBegin();
+
         BeginDrawing();
-        ClearBackground(RAYWHITE);
+        ClearBackground(BLACK);
 
-        ImGui::Begin("Another Window");
-        ImGui::Text("This is another window!");
-        ImGui::Separator();
-        ImGui::NewLine();
-        static float a = 0;
+        // ImGui::Begin("Another Window");
+        // ImGui::Text("This is another window!");
+        // ImGui::Separator();
+        // ImGui::NewLine();
+        // static float a = 0;
 
-        ImGui::SliderFloat("Slider", &a, 0, 1);
+        // ImGui::SliderFloat("Slider", &a, 0, 1);
 
-        // Call the ImGui end function to finish the window
-        ImGui::End();
+        //// Call the ImGui end function to finish the window
+        // ImGui::End();
 
-        // = Update Game =
         if (!updateGame()) {
             CloseWindow();
         }
 
         // Call the rlImGui end function to finish the ImGui frame
-        rlImGuiEnd();
+        // rlImGuiEnd();
         EndDrawing();
     }
     // ================================================================
-    // END OF GAME LOOP
+    //                         END OF GAME LOOP
     // ================================================================
 
     CloseWindow();
 
     closeGame();
+    std::cout << "Game closed successfully." << std::endl;
 
-    rlImGuiShutdown();
+    // rlImGuiShutdown();
     return 0;
 }
