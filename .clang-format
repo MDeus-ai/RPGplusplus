@@ -1,2 +1,7 @@
 BasedOnStyle: LLVM
+<<<<<<< Updated upstream
 IndentWidth: 4
+=======
+IndentWidth: 4
+ColumnLimit: 120
+>>>>>>> Stashed changes
