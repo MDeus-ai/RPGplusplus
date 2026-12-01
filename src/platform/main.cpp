@@ -9,23 +9,28 @@
 int main(void) {
 
 #if PRODUCTION_BUILD == 1
-    SetTraceLogLevel(LOG_NONE); // no log output to the console by raylib
+    SetTraceLogLevel(
+        LOG_NONE); // no log output to the console by raylib
 #endif
 
     SetConfigFlags(FLAG_WINDOW_RESIZABLE);
     InitWindow(800, 600, "RPG++");
-    SetExitKey(KEY_NULL); // Disable exit key (default is ESC)
-    SetTargetFPS(240);    // Target Frames Per Second (FPS) for the game loop
+    SetExitKey(
+        KEY_NULL);     // Disable exit key (default is ESC)
+    SetTargetFPS(240); // Target Frames Per Second (FPS) for
+                       // the game loop
 
     //// INITIALIZE IMGUI
     // rlImGuiSetup(true);
 
     // ImGuiIO &io = ImGui::GetIO();
-    //////io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;  // Enable
-    ///// Keyboard /io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;   //
+    //////io.ConfigFlags |=
+    /// ImGuiConfigFlags_NavEnableKeyboard;  // Enable
+    ///// Keyboard /io.ConfigFlags |=
+    /// ImGuiConfigFlags_NavEnableGamepad;   //
     ///// Enable Gamepad
-    // io.ConfigFlags |= ImGuiConfigFlags_DockingEnable; // Enable Docking
-    // io.FontGlobalScale = 2;
+    // io.ConfigFlags |= ImGuiConfigFlags_DockingEnable; //
+    // Enable Docking io.FontGlobalScale = 2;
 
     // INITIALIZE GAME
     if (!initGame()) {
@@ -49,15 +54,16 @@ int main(void) {
 
         // ImGui::SliderFloat("Slider", &a, 0, 1);
 
-        //// Call the ImGui end function to finish the window
+        //// Call the ImGui end function to finish the
+        /// window
         // ImGui::End();
 
         if (!updateGame()) {
             CloseWindow();
         }
 
-        // Call the rlImGui end function to finish the ImGui frame
-        // rlImGuiEnd();
+        // Call the rlImGui end function to finish the ImGui
+        // frame rlImGuiEnd();
         EndDrawing();
     }
     // ================================================================
